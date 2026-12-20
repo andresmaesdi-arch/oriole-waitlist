@@ -66,7 +66,7 @@
 
 </style>
 <script>
-  window.WAITLIST = { FORM_ENDPOINT: "https://formsubmit.co/ajax/andresmaesdi@gmail.com", BRAND: "Oriole" };
+  window.WAITLIST = { FORM_ENDPOINT: "https://flowform.to/andresmaesdi@gmail.com", BRAND: "Oriole" };
 </script>
 <link rel="canonical" href="https://andresmaesdi-arch.github.io/oriole-waitlist/">
 <meta property="og:type" content="website">
@@ -147,7 +147,7 @@
     fetch(cfg.FORM_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email: v, brand: cfg.BRAND, page: location.href, referrer: document.referrer || '(direct)', _subject: cfg.BRAND + ' waitlist sign-up', _template: 'table', _captcha: 'false' })
+      body: JSON.stringify({ email: v, brand: cfg.BRAND, page: location.href, referrer: document.referrer || '(direct)', _subject: cfg.BRAND + ' waitlist sign-up' })
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('bad'); confirmBox.style.display = 'block'; form.style.display = 'none'; }); })
       .catch(function () { say('Something went wrong. Please try again in a minute.'); })
@@ -155,5 +155,6 @@
   });
 })();
 </script>
+<script src="https://www.stats4u.net/s4u.js" data-id="3019387167" data-style="980" async></script>
 </body>
 </html>
