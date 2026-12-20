@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Couples Questions App – Oriole | Daily Questions for Couples Waitlist</title>
+<meta name="description" content="Oriole is a couples questions app: one question a day, you each answer, then both answers unlock side by side, saved in a couples journal. Join the waitlist.">
+<style>
+
+  :root{--paper:#F6EFE4;--paper2:#EFE4D3;--ink:#8E2F45;--text:#2B2320;--muted:#7A6A60;--card:#FFFBF5;--line:#E3D6C4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+  .draftbar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 12px}
+  header,main,footer{max-width:1040px;margin:0 auto;padding:0 22px}
+  .nav{display:flex;align-items:center;gap:10px;padding:22px 0;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--ink);font-weight:600}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:30px 0 60px}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,7vw,76px);line-height:1.05;margin:0 0 18px}
+  .sub{font-size:19px;color:#4a3f39;margin:0 0 26px}
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=email]{flex:1 1 240px;font-size:17px;padding:15px 18px;border:2px solid var(--line);border-radius:999px;background:#fff}
+  button{font-size:17px;font-weight:600;padding:15px 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer}
+  .privacy{font-size:14px;color:var(--muted);margin-top:10px}
+  .pill{display:inline-block;font-size:13px;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,251,245,.8)}
+  .mock{background:var(--card);border:1.5px solid var(--line);border-radius:36px;padding:26px 22px 30px;position:relative;box-shadow:0 24px 50px rgba(60,30,20,.12);text-align:center}
+  .mock .tag{position:absolute;top:14px;right:14px}
+  .mock .b{font-family:Fraunces,serif;color:var(--ink);font-size:22px;text-align:left;margin-bottom:18px}
+  .hot{width:190px;height:190px;border-radius:50%;margin:26px auto 0;background:radial-gradient(circle at 35% 30%,#B24A60,#8E2F45 60%,#6E2235);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,serif;position:relative}
+  .hot b{font-size:30px}.hot small{opacity:.85}
+  .chip{display:inline-block;background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:700;border-radius:999px;padding:6px 14px;margin-top:-6px}
+  .chips{margin-top:-14px;position:relative}
+  .smalls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+  .smalls div{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 2px;font-size:13px}
+  section{padding:46px 0;border-top:1.5px solid var(--line)}
+  h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:0 0 22px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0;color:#4a3f39}
+  details{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:10px 0 0;color:#4a3f39}
+  footer{padding:30px 22px 50px;color:var(--muted);font-size:14px;border-top:1.5px solid var(--line)}
+  .confirm{display:none;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px;margin-top:14px}
+  @media (max-width:780px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+
+  :root{--paper:#F7F2EA;--paper2:#EFE7DB;--ink:#9E4A3A;--olive:#5E6B52;--text:#23201D;--muted:#7A716A;--card:#FFFDF9;--line:#E6DDD1;--apricot:#F1D9C4}
+  body{font-family:Inter,system-ui,-apple-system,sans-serif}
+  h1,h2,.nav,.mock .b{font-family:Fraunces,Georgia,serif}
+  button{background:var(--ink);color:#fff}
+  .draftbar{background:var(--ink);color:#fff}
+
+  .mock{text-align:left}
+  .mk{display:inline-flex;position:relative;width:40px;height:24px;vertical-align:-3px;margin-right:8px}
+  .mk i{position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:#9E4A3A}
+  .mk i+i{left:14px;background:#5E6B52;opacity:.85}
+  .tp{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+  .chip2{background:#EFE3D6;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+  .stk{background:var(--apricot);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+  .qq{font-family:Fraunces,serif;font-size:26px;line-height:1.2;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px}
+  .ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ans div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;font-size:15px;line-height:1.35}
+  .ans .a{border-top:5px solid var(--ink)} .ans .s{border-top:5px solid var(--olive)}
+  .ans b{display:block;font-size:13px;margin-bottom:6px}.ans .a b{color:var(--ink)} .ans .s b{color:var(--olive)}
+  .sv{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+
+</style>
+<script>
+  window.WAITLIST = { FORM_ENDPOINT: "https://formsubmit.co/ajax/andresmaesdi@gmail.com", BRAND: "Oriole" };
+</script>
+<link rel="canonical" href="https://andresmaesdi-arch.github.io/oriole-waitlist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Couples Questions App – Oriole | Daily Questions for Couples Waitlist">
+<meta property="og:description" content="Oriole is a couples questions app: one question a day, you each answer, then both answers unlock side by side, saved in a couples journal. Join the waitlist.">
+<meta property="og:url" content="https://andresmaesdi-arch.github.io/oriole-waitlist/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Couples Questions App \u2013 Oriole | Daily Questions for Couples Waitlist", "url": "https://andresmaesdi-arch.github.io/oriole-waitlist/", "description": "Oriole is a couples questions app: one question a day, you each answer, then both answers unlock side by side, saved in a couples journal. Join the waitlist.", "about": "a couples questions app with one daily question and a shared journal", "keywords": "couples questions, couples questions app, daily questions for couples, couples journal"}</script>
+<style>h1 .h1b{font-weight:inherit}</style>
+</head>
+<body>
+<header><div class="nav"><span class="mk"><i></i><i></i></span>Oriole</div></header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Couples questions app:<br><span class="h1b">answer apart. Read together.</span></h1>
+      <p class="sub">Oriole gives the two of you one thoughtful question a day. You each answer, then both answers unlock side by side. It's built, but it isn't in the app store yet.</p>
+      <form id="wl" method="POST" novalidate>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <label for="email" style="position:absolute;left:-9999px">Email</label>
+        <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="privacy">We only email you about Oriole. Unsubscribe anytime. <a href="privacy.html" style="color:inherit">Privacy policy</a></p>
+      <p class="formmsg" id="formmsg" role="alert" style="display:none;font-size:14px;margin-top:10px"></p>
+      <div class="confirm" id="confirm" role="status"><strong>You're on the list.</strong><br>Thanks for telling us you want this. Oriole isn't in the app store yet, so there's nothing to download. We'll email you when we decide whether to launch it.</div>
+    </div>
+
+    <div class="mock" aria-label="App preview of the Oriole reveal screen with sample data">
+      <span class="pill tag">App preview · sample data</span>
+      <div class="b"><span class="mk"><i></i><i></i></span>Oriole</div>
+      <div class="tp"><span class="chip2">Deep</span><span class="stk">10 day streak</span></div>
+      <div class="qq">What is a moment you felt truly understood by me?</div>
+      <div class="ans"><div class="a"><b>Alex</b>When you remembered my mom's birthday before I did.</div><div class="s"><b>Sam</b>The night I got the bad news and you just made tea and sat with me.</div></div>
+      <div class="sv">Saved to your journal.</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="cards">
+      <div class="card"><h3>One question a day</h3><p>Open Oriole and today's question is waiting. Some are light, some go deeper. One a day, so it fits into any evening.</p></div>
+      <div class="card"><h3>Answer, lock, pass the phone</h3><p>Write your answer and lock it. Hand the phone to your partner. When you've both answered, your answers appear side by side and your streak goes up by one.</p></div>
+      <div class="card"><h3>A journal of the two of you</h3><p>Every question and both answers are saved in your Journal. The Us tab keeps your streak, the questions you've answered and a weekly recap.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a waitlist?</h2>
+    <p>Oriole is built as a working prototype, but we haven't launched it. Before we put it in the app store, we want to know whether couples want it. Your sign-up is how we find out.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Is it available now?</summary><p>No. Oriole is built but not in the app store yet. If we launch it, people on the waitlist hear first.</p></details>
+    <details><summary>What will it cost?</summary><p>We haven't set a price. If we launch, you'll see the price and any renewal terms before you pay anything. Joining the waitlist costs nothing.</p></details>
+    <details><summary>Is my email used for anything else?</summary><p>No. We use it only to send updates about Oriole, such as whether we're launching it and when you can download it. We don't sell it. Every email has a way to opt out, and you can ask us to delete your email at any time.</p></details>
+    <details><summary>Do we both need a phone?</summary><p>No. In pass-the-phone mode you both answer on one phone: one of you answers and locks it, then hands the phone over. We'll say before launch whether you can also answer from two phones.</p></details>
+  </section>
+</main>
+<footer>
+  Oriole · App preview · sample data · <a href="privacy.html" style="color:inherit">Privacy policy</a><br>
+  Oriole is a question journal for couples. It is not therapy or counselling.
+</footer>
+<script>
+(function () {
+  var cfg = window.WAITLIST, form = document.getElementById('wl');
+  var email = document.getElementById('email'), msg = document.getElementById('formmsg');
+  var confirmBox = document.getElementById('confirm'), button = form.querySelector('button');
+  function say(t) { msg.textContent = t; msg.style.display = 'block'; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.style.display = 'none';
+    var v = email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.focus(); say('Please enter a valid email address.'); return; }
+    if (form.botcheck && form.botcheck.checked) return;
+    button.disabled = true;
+    fetch(cfg.FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: v, brand: cfg.BRAND, page: location.href, referrer: document.referrer || '(direct)', _subject: cfg.BRAND + ' waitlist sign-up', _template: 'table', _captcha: 'false' })
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('bad'); confirmBox.style.display = 'block'; form.style.display = 'none'; }); })
+      .catch(function () { say('Something went wrong. Please try again in a minute.'); })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
